@@ -1,0 +1,114 @@
+/* components/nav-bar/nav-bar.wxss */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  box-sizing: border-box;
+}
+
+.nav-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding-left: 32rpx;
+}
+
+/* 返回按钮 */
+.nav-back {
+  /* ⚠️ 必须保留 position + z-index：
+   * .nav-title-center 是 left:0 / right:0 的绝对定位，盒子会铺满整条导航栏
+   * （含返回键区域），且它在 DOM 里排在返回键之后 —— 定位元素绘制/命中的层级
+   * 高于静态元素，返回键的点击会被标题元素整个吃掉（表现为"点返回没反应"）。
+   * 抬高返回键层级 + 给标题加 pointer-events:none，双保险。 */
+  position: relative;
+  z-index: 2;
+  width: 72rpx;
+  height: 72rpx;
+  margin-left: -16rpx;
+  margin-right: 4rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nav-back-hover {
+  opacity: 0.5;
+}
+
+.icon-back {
+  width: 20rpx;
+  height: 20rpx;
+  border-left: 4rpx solid #1f1f1f;
+  border-bottom: 4rpx solid #1f1f1f;
+  border-radius: 2rpx;
+  transform: rotate(45deg);
+}
+
+/* 企业图标（图片） */
+.logo-img {
+  width: 56rpx;
+  height: 56rpx;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* 企业图标（文字兜底） */
+.logo-badge {
+  height: 56rpx;
+  padding: 0 14rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(135deg, #07c160 0%, #14c9a2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6rpx 14rpx rgba(7, 193, 96, 0.24);
+}
+
+.logo-text {
+  color: #ffffff;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+/* 标题 */
+.nav-title {
+  flex: 1;
+  min-width: 0;
+  margin-left: 16rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  letter-spacing: -0.5rpx;
+  color: #1f1f1f;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 标题居中（微信默认导航栏样式）：整屏居中，左右各留 96rpx 避开返回键与胶囊 */
+.nav-title-center {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  margin-left: 0;
+  padding: 0 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  /* ⚠️ 必须保留：上面 left/right:0 让标题盒子覆盖整条导航栏，
+   * 不加这条会挡住返回键的点击（见 .nav-back 处注释）。标题本身不需要点击。 */
+  pointer-events: none;
+}
+
+/* 底部分割线 */
+.nav-line {
+  height: 1rpx;
+  background: rgba(0, 0, 0, 0.06);
+}

@@ -1,0 +1,132 @@
+<!--pages/report/report.wxml 企业信息填报-->
+<view class="page">
+
+  <nav-bar
+    title="企业信息填报"
+    show-back="{{true}}"
+    center-title="{{true}}"
+  ></nav-bar>
+
+  <scroll-view
+    class="scroll-area"
+    scroll-y
+    enhanced
+    show-scrollbar="{{false}}"
+    style="padding-top:{{navTotal}}px;"
+  >
+    <view class="body">
+
+      <view wx:if="{{saved}}" class="card success-card">
+        <view class="section-title">企业信息提交成功</view>
+        <view>您的企业信息已提交。</view>
+        <button class="btn btn-on success-action" bindtap="backHome">返回首页</button>
+        <button class="btn success-action" bindtap="newReport">再次填报</button>
+      </view>
+      <block wx:else>
+
+      <view class="account-tip" wx:if="{{deviceId}}">当前用户账号（设备号）：<text>{{deviceId}}</text></view>
+      <view class="account-tip account-tip-pending" wx:else>用户账号初始化中，请稍候再提交</view>
+
+      <!-- 表单分组 -->
+      <view class="section" wx:for="{{sections}}" wx:for-item="sec" wx:key="key">
+        <view class="section-title">{{sec.title}}</view>
+
+        <view class="card">
+
+          <!-- 单选（分段选择器） -->
+          <view class="seg-group" wx:for="{{sec.radios}}" wx:for-item="grp" wx:key="key">
+            <view
+              class="seg-item {{form[grp.key] === opt ? 'is-on' : ''}}"
+              wx:for="{{grp.options}}"
+              wx:for-item="opt"
+              wx:key="*this"
+              data-group="{{grp.key}}"
+              data-option="{{opt}}"
+              hover-class="seg-item-hover"
+              hover-stay-time="80"
+              bindtap="onRadioTap"
+            >
+              <view class="seg-mark {{form[grp.key] === opt ? '' : 'is-hidden'}}"></view>
+              <text class="seg-text">{{opt}}</text>
+            </view>
+          </view>
+
+          <!-- 文本字段 -->
+          <view
+            class="field {{errors[item.key] && submitted ? 'is-error' : ''}}"
+            wx:for="{{sec.fields}}"
+            wx:for-item="item"
+            wx:key="key"
+          >
+            <view class="field-label">
+              <text class="req" wx:if="{{item.required}}">*</text>{{item.label}}
+            </view>
+
+            <input
+              class="field-input {{activeKey === item.key ? 'is-focus' : ''}}"
+              type="{{item.type || 'text'}}"
+              maxlength="{{item.maxlength}}"
+              placeholder="{{item.placeholder}}"
+              placeholder-class="field-ph"
+              value="{{form[item.key]}}"
+              data-key="{{item.key}}"
+              bindinput="onInput"
+              bindfocus="onFocus"
+              bindblur="onBlur"
+            />
+
+            <view class="field-err" wx:if="{{errors[item.key] && submitted}}">{{errors[item.key]}}</view>
+          </view>
+
+        </view>
+      </view>
+
+      <!-- 申报提醒 -->
+      <view class="tips">
+        <view class="tips-head">
+          <text class="tips-icon">📢</text>
+          <text class="tips-title">申报提醒</text>
+        </view>
+        <view class="tips-item" wx:for="{{tips}}" wx:key="text">
+          <text class="tips-dot">•</text>
+          <view class="tips-body">
+            <text class="tips-text">{{item.text}}</text>
+            <view class="tip-subs" wx:if="{{item.subs}}">
+              <view class="tip-sub" wx:for="{{item.subs}}" wx:for-item="q" wx:key="*this">{{q}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 同意条款 -->
+      <view class="agree" bindtap="onAgreeTap">
+        <view class="checkbox {{agreeChecked ? 'is-checked' : ''}}"></view>
+        <view class="agree-label">
+          <text
+            wx:for="{{agree.parts}}"
+            wx:for-item="p"
+            wx:key="t"
+            class="{{p.link ? 'agree-link' : ''}}"
+            data-name="{{p.t}}"
+            data-doc="{{p.doc}}"
+            catchtap="onDocTap"
+          >{{p.t}}</text>
+        </view>
+      </view>
+
+      </block>
+    </view>
+  </scroll-view>
+
+  <!-- 底部操作栏 -->
+  <view class="footer" wx:if="{{!saved}}">
+    <view class="footer-tip" wx:if="{{hint}}">{{hint}}</view>
+    <view
+      class="btn {{canSubmit ? 'btn-on' : 'btn-off'}}"
+      hover-class="btn-hover"
+      hover-stay-time="80"
+      bindtap="onSubmit"
+    >{{submitting ? '提交中…' : '提交'}}</view>
+  </view>
+
+</view>

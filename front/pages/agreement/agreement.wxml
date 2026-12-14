@@ -1,0 +1,79 @@
+<view class="page">
+  <nav-bar title="{{contractTitle}}" show-back="{{true}}" center-title="{{true}}" divider="{{false}}"></nav-bar>
+  <view class="flow-header" style="top:{{navTotal}}px;">
+      <view class="flow-banner">
+        <view class="steps"><view wx:for="{{steps}}" wx:key="*this" class="step {{index <= currentStep ? 'step-active' : ''}}" data-step="{{index}}" bindtap="onStepTap"><view class="step-track"></view><text class="step-label">{{item}}</text></view></view>
+      </view>
+  </view>
+  <scroll-view class="scroll-area" scroll-y enhanced show-scrollbar="{{false}}" scroll-top="{{scrollTop}}" style="top:calc({{navTotal}}px + 160rpx);height:calc(100vh - {{navTotal}}px - 160rpx);">
+    <view class="body">
+      <view wx:if="{{submitted}}" class="section success-section">
+        <view class="section-title">合同提交成功</view><view class="success-number">合同编号：{{contractNo}}</view><view class="muted">您的签约信息及签名已提交。</view><button class="text-button" bindtap="openFullContract">查看本次合同</button><button class="text-button" bindtap="newContract">签署新合同</button>
+      </view>
+      <block wx:elif="{{currentStep === 0}}">
+        <view class="section">
+          <view class="section-head"><text class="section-title">签约信息</text><text class="section-hint">请填写真实信息</text></view>
+          <view class="field"><view class="field-label">甲方（服务提供方）</view><view class="field-static">{{companyName}}</view></view>
+          <view class="field" wx:for="{{fields}}" wx:key="key">
+            <view class="field-label">{{item.label}}<text wx:if="{{item.required}}" class="required"> *</text></view>
+            <picker wx:if="{{item.type === 'date'}}" mode="date" value="{{form[item.key]}}" start="2020-01-01" end="2035-12-31" bindchange="onDateChange"><view class="field-input date-value">{{form[item.key]}}</view></picker>
+            <input wx:else class="field-input" type="{{item.type}}" maxlength="{{item.maxlength}}" placeholder="{{item.placeholder}}" placeholder-class="field-ph" value="{{form[item.key]}}" data-key="{{item.key}}" bindinput="onInput" />
+          </view>
+        </view>
+      </block>
+      <block wx:elif="{{currentStep === 1}}">
+        <view class="section">
+          <view class="terms-box">
+            <view class="term" wx:for="{{terms}}" wx:key="text"><view wx:if="{{item.head}}" class="term-heading">{{item.head}}</view><view>{{item.text}}</view></view>
+          </view>
+          <view class="checks"><view class="check-row" wx:for="{{checks}}" wx:key="key" data-key="{{item.key}}" bindtap="onToggleCheck"><checkbox class="native-checkbox" checked="{{item.checked}}" color="#2e76e6"></checkbox><view class="check-label"><text wx:for="{{item.parts}}" wx:for-item="p" wx:key="t" class="{{p.link ? 'check-link' : ''}}" data-key="{{item.key}}" data-link="{{p.link}}" data-doc="{{p.doc}}" catchtap="onPartTap">{{p.t}}</text></view></view></view>
+        </view>
+      </block>
+      <block wx:elif="{{currentStep === 2}}">
+        <view class="section">
+          <view class="section-head"><text class="section-title">签约信息确认</text><button class="text-button" bindtap="openFullContract">查看完整合同</button></view>
+          <view class="signer-summary"><view class="summary-row"><text class="summary-label">甲方</text><text class="summary-value">{{companyName}}</text></view><view class="summary-row"><text class="summary-label">乙方签约人</text><text class="summary-value">{{form.partyB}}</text></view><view class="summary-row"><text class="summary-label">联系电话</text><text class="summary-value">{{form.phone}}</text></view><view class="summary-row"><text class="summary-label">签订日期</text><text class="summary-value">{{form.signDate}}</text></view></view>
+        </view>
+        <view class="section signature-section">
+          <view class="section-head"><text class="section-title">签署确认</text><text class="section-hint">完成后方可提交</text></view>
+          <view class="signature-entry" bindtap="openSign" hover-class="entry-hover"><image wx:if="{{signature}}" class="signature-preview" src="{{signature}}" mode="aspectFit"></image><view wx:else class="signature-prompt">点击进行手写签名</view><view class="signature-caption">{{signature ? '点击可修改签名' : '请由签约人本人签署'}}</view></view>
+          <view class="checks"><view class="check-row" wx:for="{{checks}}" wx:key="key" data-key="{{item.key}}" bindtap="onToggleCheck"><checkbox class="native-checkbox" checked="{{item.checked}}" color="#2e76e6"></checkbox><view class="check-label"><text wx:for="{{item.parts}}" wx:for-item="p" wx:key="t" class="{{p.link ? 'check-link' : ''}}" data-key="{{item.key}}" data-link="{{p.link}}" data-doc="{{p.doc}}" catchtap="onPartTap">{{p.t}}</text></view></view></view>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <view class="footer"><button wx:if="{{submitted}}" class="action primary" bindtap="backHome">返回首页</button><block wx:else><button wx:if="{{currentStep > 0}}" class="action secondary" disabled="{{submitting}}" bindtap="onPrevious">上一步</button><button wx:if="{{currentStep < 2}}" class="action primary" bindtap="onNext">{{currentStep === 0 ? '下一步，阅读协议' : '下一步，签字确认'}}</button><button wx:else class="action primary {{!canSubmit ? 'primary-disabled' : ''}}" disabled="{{!canSubmit}}" loading="{{submitting}}" bindtap="onSubmit">{{submitting ? '正在提交' : '确认签署并提交合同'}}</button></block></view>
+
+  <view wx:if="{{showFullContract}}" class="contract-mask" style="padding-top:{{navTotal}}px;" catchtouchmove="noop">
+    <view class="preview-head"><text>完整合同</text><button class="text-button" bindtap="closeFullContract">关闭</button></view>
+    <scroll-view class="contract-scroll" scroll-y><view class="contract-document"><view class="document-title">{{contractTitle}}</view><view class="document-parties"><view>甲方：{{companyName}}</view><view>乙方签约人：{{form.partyB}}</view><view>联系电话：{{form.phone}}</view><view wx:if="{{form.phoneBackup}}">备用联系电话：{{form.phoneBackup}}</view><view>户籍住址：{{form.address}}</view><view>签订日期：{{form.signDate}}</view></view><view class="term" wx:for="{{terms}}" wx:key="text"><view wx:if="{{item.head}}" class="term-heading">{{item.head}}</view><view>{{item.text}}</view></view><view class="signature-cols"><view class="signature-col"><view>甲方盖章</view><image class="seal-img" src="/images/seal.png" mode="widthFix"></image></view><view class="signature-col"><view>乙方签名</view><image wx:if="{{signature}}" class="document-signature" src="{{signature}}" mode="aspectFit"></image><view wx:else class="muted">待本人签署</view></view></view></view></scroll-view>
+  </view>
+  <!-- 手工签名弹层 -->
+  <view class="sign-mask" wx:if="{{showSign}}" catchtouchmove="noop">
+    <view class="sign-panel">
+      <view class="sign-panel-head">
+        <text class="sign-panel-act" bindtap="closeSign">取消</text>
+        <text class="sign-panel-title">手工签名</text>
+        <text class="sign-panel-act sign-panel-clear" bindtap="clearSign">清空</text>
+      </view>
+      <view class="sign-panel-body">
+        <canvas
+          type="2d"
+          id="sigCanvas"
+          class="sign-canvas"
+          disable-scroll
+          bindtouchstart="onSignStart"
+          bindtouchmove="onSignMove"
+          bindtouchend="onSignEnd"
+        ></canvas>
+        <view class="sign-tip" wx:if="{{!hasInk}}">请在此区域手写签名</view>
+      </view>
+      <view class="sign-panel-foot">
+        <view class="sign-btn sign-btn-ghost" bindtap="closeSign">取消</view>
+        <view class="sign-btn sign-btn-primary" bindtap="confirmSign">确认签名</view>
+      </view>
+    </view>
+  </view>
+
+</view>

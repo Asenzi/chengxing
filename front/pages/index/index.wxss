@@ -1,0 +1,46 @@
+/* 首页：业务范围文字 24rpx，其余内容文字 28rpx，横幅保留大标题层级。 */
+.page { background: #f4f7fa; color: #080f19; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Helvetica, "Microsoft YaHei", sans-serif; }
+.scroll-area { height: 100vh; box-sizing: border-box; }
+.body { padding: 12.1951rpx 22.6481rpx 52.2648rpx 23.5192rpx; padding-bottom: calc(52.2648rpx + env(safe-area-inset-bottom)); }
+.hero { position: relative; height: 263.9373rpx; border-radius: 8rpx; overflow: hidden; margin-bottom: 22.6481rpx; background: linear-gradient(110deg, #d4eaff 0%, #edf7ff 54%, #d5eaff 100%); }
+.hero-art { -webkit-mask-image: linear-gradient(to right, transparent, #000 20.9059rpx); mask-image: linear-gradient(to right, transparent, #000 20.9059rpx); position: absolute; right: 0; top: 0; width: 311.8467rpx; height: 263.9373rpx; }
+.hero-wave { position: absolute; left: 0; bottom: 0; width: 391.9861rpx; height: 61.8467rpx; }
+.hero-copy { position: relative; z-index: 1; padding: 28rpx 34.8432rpx 0; }
+.hero-title { font-size: 45.2962rpx; line-height: 54rpx; font-weight: 700; letter-spacing: -0.8711rpx; }
+.hero-title-blue { color: #1262ee; font-size: 47.0383rpx; letter-spacing: 0.2613rpx; }
+.hero-subtitle { color: #526070; font-size: 28rpx; line-height: 40rpx; margin-top: 12rpx; max-width: 420rpx; white-space: normal; }
+.card { border-radius: 8rpx; background: #fff; overflow: hidden; margin-bottom: 22.6481rpx; }
+.business-card { padding: 0 32.2300rpx 13.0662rpx; }
+.business-head { min-height: 84rpx; gap: 16rpx; display: flex; align-items: center; justify-content: space-between; }
+.section-heading { display: flex; align-items: center; font-size: 24rpx; line-height: 38.3275rpx; font-weight: 600; white-space: nowrap; }
+.head-bar { width: 6.0976rpx; height: 27.0035rpx; border-radius: 3.0488rpx; background: #0cc498; margin-right: 13.0662rpx; flex-shrink: 0; }
+.contact-button { width: auto; box-sizing: border-box; flex-shrink: 0; justify-content: flex-end; font-family: inherit; display: flex; align-items: center; padding: 0; margin: 0; background: transparent; color: #7e8a9c; font-size: 24rpx; line-height: 40rpx; border-radius: 0; }
+.contact-button::after { border: 0; }
+.contact-chevron { width: 11.3240rpx; height: 20.0348rpx; margin-left: 4.3554rpx; }
+.business-row { display: flex; align-items: center; min-height: 152rpx; padding: 22rpx 0; box-sizing: border-box; }
+.business-row + .business-row { border-top: 0.8711rpx solid #e9edf2; }
+.row-hover { opacity: .7; }
+.business-icon { width: 75.7840rpx; height: 74.9129rpx; flex-shrink: 0; margin-right: 24.3902rpx; }
+.business-copy { flex: 1; min-width: 0; padding-right: 8.7108rpx; }
+.row-title { font-size: 24rpx; line-height: 42rpx; font-weight: 500; white-space: nowrap; }
+.row-description { margin-top: 6rpx; font-size: 24rpx; line-height: 40rpx; color: #768396; white-space: normal; overflow-wrap: break-word; }
+.tag { width: 91.4634rpx; height: 47.9094rpx; line-height: 47.9094rpx; border-radius: 8rpx; font-size: 24rpx; text-align: center; flex-shrink: 0; }
+.tag-green { color: #09c396; background: #e4f8f1; }
+.tag-blue { color: #2877ff; background: #e7f1ff; }
+.row-chevron { width: 16.5505rpx; height: 25.2613rpx; margin-left: 15.6794rpx; flex-shrink: 0; }
+.notice-card { padding: 25.2613rpx 32.2300rpx 20.0348rpx; }
+.card-heading { display: flex; align-items: center; height: 43.5540rpx; font-size: 28rpx; line-height: 41.8118rpx; font-weight: 600; margin-bottom: 13.9373rpx; }
+.notice-icon { width: 43.5540rpx; height: 40.9408rpx; margin-right: 15.6794rpx; flex-shrink: 0; }
+.para { white-space: normal; font-size: 28rpx; line-height: 46rpx; color: #566172; overflow-wrap: break-word; }
+.warning-card { padding: 25.2613rpx 32.2300rpx 31.3589rpx; border: 0.8711rpx solid #ffdfe3; background: #fff1f3; box-sizing: border-box; margin-bottom: 0; }
+.warning-card .card-heading { height: 44.4251rpx; color: #ed071a; margin-bottom: 14.8084rpx; }
+.warning-icon { width: 45.2962rpx; height: 44.4251rpx; margin-right: 13.9373rpx; flex-shrink: 0; }
+.warning-copy { color: #f00013; font-size: 28rpx; }
+.footer { display: flex; align-items: center; justify-content: center; margin-top: 36.5854rpx; min-height: 48rpx; }
+.footer-link { font-size: 28rpx; line-height: 40rpx; color: #8390a2; padding: 6.0976rpx 33.9721rpx; }
+.footer-sep { width: 0.8711rpx; height: 19.1638rpx; background: #b8c3d2; }
+
+
+.hero-wave-right { position: absolute; right: 0; bottom: 0; width: 311.8467rpx; height: 61.8467rpx; }
+
+

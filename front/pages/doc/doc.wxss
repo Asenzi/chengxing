@@ -1,0 +1,67 @@
+/**pages/doc/doc.wxss 协议/政策正文页
+ * 尺寸沿项目既有规范与协议页正文规格：
+ *   页面留白 24rpx / 卡片圆角 24rpx / 卡片内边距 40rpx 36rpx
+ *   文档标题 36rpx 加粗居中，下间距 36rpx
+ *   章节标题 30rpx 加粗，段间距 40rpx（与前段）
+ *   正文 27rpx / 行高 52rpx / 两端对齐 / 段间距 20rpx（与截图一致：不首行缩进）
+ */
+
+/* ---------- 基础 ---------- */
+page {
+  background: #f5f5f5;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Helvetica, sans-serif;
+  color: #1f1f1f;
+  font-size: 27rpx;
+  line-height: 1.2;
+}
+
+.scroll-area {
+  height: 100vh;
+  box-sizing: border-box;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+}
+
+.body {
+  padding: 24rpx;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 40rpx 36rpx;
+  box-shadow: 0 2rpx 12rpx rgba(17, 24, 39, 0.04);
+}
+
+/* ---------- 文档标题 ---------- */
+.doc-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #000000;
+  text-align: center;
+  margin-bottom: 36rpx;
+}
+
+/* ---------- 章节标题 ---------- */
+.sec-title {
+  margin-top: 40rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #1f1f1f;
+}
+
+.sec-title.is-first {
+  margin-top: 0;
+}
+
+/* ---------- 正文 ---------- */
+/* 必须显式声明 word-break：本渲染环境下未声明时中文长文本不按容器宽度换行，会溢出 */
+.para {
+  margin-top: 20rpx;
+  font-size: 27rpx;
+  line-height: 52rpx;
+  color: #333333;
+  text-align: justify;
+  word-break: break-all;
+}

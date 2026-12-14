@@ -1,0 +1,16 @@
+<view class="page">
+  <nav-bar title="手机号验证" show-back="{{true}}" center-title="{{true}}" divider="{{false}}"></nav-bar>
+  <view class="body" style="padding-top:calc({{navTotal}}px + 32rpx);">
+    <view class="verify-card">
+      <view class="field-label"><text class="required">*</text> 手机号码</view>
+      <input class="phone-input" type="number" value="{{phone}}" disabled="{{true}}" placeholder="用于接收验证码和办理通知" placeholder-class="input-placeholder" />
+      <view class="code-row">
+        <input class="code-input" type="number" maxlength="6" value="{{code}}" disabled="{{submitting}}" bindinput="onCodeInput" placeholder="6位验证码" placeholder-class="input-placeholder" />
+        <button class="send-button" disabled="{{sending || submitting || countdown > 0}}" loading="{{sending}}" bindtap="getCode">{{countdown > 0 ? countdown + '秒后重发' : '获取验证码'}}</button>
+      </view>
+    </view>
+    <view class="notice">验证码将发送至上方手机号，请留意查收。</view>
+    <view class="edit-hint">如需修改手机号，请返回合同信息页修改。</view>
+    <button class="next-button" disabled="{{!canContinue || submitting || sending}}" loading="{{submitting}}" bindtap="onNext">{{submitting ? '正在提交' : '下一步'}}</button>
+  </view>
+</view>

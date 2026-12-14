@@ -1,0 +1,22 @@
+<view class="page">
+  <nav-bar title="地方特产" show-back="{{true}}" center-title="{{true}}" divider="{{false}}"></nav-bar>
+  <scroll-view class="product-scroll" scroll-y show-scrollbar="{{false}}" style="top:{{navTotal}}px;height:calc(100vh - {{navTotal}}px);">
+    <view class="content">
+      <view class="product-table">
+        <view class="table-row table-header">
+          <view class="cell region">产地</view><view class="cell name">商品</view><view class="cell description">介绍</view><view class="cell photo">图片</view><view class="cell specification">规格</view><view class="cell price">参考价</view>
+        </view>
+        <view class="table-row" wx:for="{{products}}" wx:key="id">
+          <view class="cell region">{{item.region}}</view>
+          <view class="cell name">{{item.name}}</view>
+          <view class="cell description">{{item.description}}</view>
+          <view class="cell photo"><image class="product-image" src="{{item.image}}" mode="aspectFit" data-id="{{item.id}}" bindtap="onPreviewImage" show-menu-by-longpress="{{true}}"></image></view>
+          <view class="cell specification">{{item.specification}}</view>
+          <view class="cell price">¥{{item.price}}</view>
+        </view>
+      </view>
+      <view class="display-note">图片仅供参考，价格为展示拟定价。如若需要具体信息请联系13123005176咨询。</view>
+      <view class="photo-credit">图片来源：微观峰峰、特色谷、Pixabay</view>
+    </view>
+  </scroll-view>
+</view>

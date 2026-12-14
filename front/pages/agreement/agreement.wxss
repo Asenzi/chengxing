@@ -1,0 +1,161 @@
+.page { background: #f7f9fc; color: #25344a; font-size: 28rpx; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.5; }
+.scroll-area { position: fixed; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding-bottom: calc(154rpx + env(safe-area-inset-bottom)); }
+.body { padding: 0 24rpx 24rpx; }
+.flow-header { position: fixed; left: 0; right: 0; height: 160rpx; padding: 24rpx; box-sizing: border-box; background: #f7f9fc; z-index: 30; }
+.flow-banner { display: flex; align-items: center; height: 112rpx; box-sizing: border-box; padding: 24rpx; border-radius: 8rpx; background: #f0f6ff; }
+.steps { display: flex; align-items: center; width: 100%; gap: 8rpx; }
+.step { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; min-width: 0; color: #8999af; font-size: 24rpx; text-align: center; }
+.step-track { width: 100%; height: 6rpx; flex-shrink: 0; border-radius: 3rpx; margin-bottom: 10rpx; background: #dfe7f0; }
+.step-label { display: block; height: 36rpx; line-height: 36rpx; }
+.step-active { color: #2877ed; }
+.step-active .step-track { background: #2877ed; }
+.section { padding: 28rpx 24rpx; background: #fff; border-radius: 8rpx; margin-bottom: 24rpx; }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; margin-bottom: 28rpx; }
+.section-title { font-size: 32rpx; line-height: 46rpx; font-weight: 600; color: #1c2b3e; }
+.section-hint { color: #93a1b5; font-size: 24rpx; }
+.field { margin-bottom: 24rpx; }
+.field:last-child { margin-bottom: 0; }
+.field-label { color: #61738e; margin-bottom: 10rpx; font-size: 28rpx; }
+.required { color: #557091; }
+.field-input, .field-static { display: block; width: 100%; min-height: 84rpx; height: 84rpx; padding: 0 24rpx; box-sizing: border-box; border-radius: 8rpx; background: #f5f7fa; color: #3f546f; font-size: 28rpx; line-height: 84rpx; }
+.field-static { height: auto; padding: 20rpx 24rpx; line-height: 44rpx; word-break: break-all; }
+.field-ph { color: #a2afc0; font-size: 28rpx; }
+.text-button { padding: 0; margin: 0; color: #2877ed; font-size: 26rpx; font-family: inherit; background: transparent; line-height: 44rpx; border-radius: 0; }
+.text-button { flex-shrink: 0; }
+.text-button::after, .action::after { border: 0; }
+.terms-box { padding: 24rpx; background: #f6f8fb; border-radius: 8rpx; }
+.term { font-size: 28rpx; line-height: 48rpx; color: #4c5e76; overflow-wrap: break-word; word-break: break-all; }
+.term + .term { margin-top: 28rpx; }
+.term-heading { font-weight: 600; color: #263a56; margin-bottom: 12rpx; }
+.checks { margin-top: 28rpx; }
+.check-row { display: flex; align-items: flex-start; margin-top: 22rpx; }
+.native-checkbox { flex-shrink: 0; transform: scale(.78); transform-origin: top left; width: 44rpx; height: 44rpx; margin-right: 6rpx; pointer-events: none; }
+.check-label { flex: 1; min-width: 0; color: #7b8da6; font-size: 26rpx; line-height: 42rpx; }
+.check-link { color: #2e76e6; }
+.signer-summary { padding: 20rpx 24rpx; background: #f6f8fb; border-radius: 8rpx; }
+.summary-row { display: flex; justify-content: space-between; gap: 20rpx; line-height: 48rpx; }
+.summary-label { color: #8999ae; flex-shrink: 0; }
+.summary-value { text-align: right; word-break: break-all; }
+.signature-entry { border: 1rpx dashed #c8dcff; border-radius: 8rpx; min-height: 220rpx; padding: 24rpx; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.signature-prompt { color: #405979; font-size: 30rpx; }
+.signature-caption { color: #9aabc1; font-size: 24rpx; margin-top: 12rpx; }
+.signature-preview { width: 100%; height: 150rpx; }
+.entry-hover { background: #f7faff; }
+.footer { position: fixed; bottom: 0; left: 0; right: 0; display: flex; gap: 18rpx; padding: 24rpx; padding-bottom: calc(24rpx + env(safe-area-inset-bottom)); background: #fff; border-top: 1rpx solid #edf1f6; z-index: 20; }
+.action { margin: 0; padding: 0 20rpx; height: 88rpx; line-height: 88rpx; font-size: 28rpx; border-radius: 8rpx; font-family: inherit; }
+.primary { flex: 1; background: #2e76e6; color: #fff; font-weight: 600; }
+.primary-disabled { background: #b7ccec; color: #fff; }
+.secondary { width: 152rpx; flex-shrink: 0; background: #f2f5fa; color: #60748f; }
+.success-section { padding: 44rpx 24rpx; text-align: center; }
+.success-number { margin: 24rpx 0 12rpx; word-break: break-all; }
+.success-section .text-button { margin-top: 28rpx; }
+.muted { color: #8d9db2; font-size: 26rpx; line-height: 44rpx; }
+.contract-mask { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 80; background: #fff; display: flex; flex-direction: column; box-sizing: border-box; }
+.preview-head { display: flex; align-items: center; justify-content: space-between; padding: 20rpx 28rpx; font-size: 32rpx; font-weight: 600; border-bottom: 1rpx solid #edf1f6; }
+.contract-scroll { flex: 1; min-height: 0; height: 0; }
+.contract-document { padding: 28rpx 28rpx calc(40rpx + env(safe-area-inset-bottom)); }
+.document-title { font-size: 34rpx; font-weight: 600; text-align: center; margin: 12rpx 0 28rpx; }
+.document-parties { margin-bottom: 32rpx; color: #61738e; line-height: 48rpx; word-break: break-all; }
+.signature-cols { display: flex; gap: 24rpx; margin-top: 40rpx; }
+.signature-col { flex: 1; min-width: 0; }
+.seal-img { width: 200rpx; margin-top: 16rpx; }
+.document-signature { width: 100%; height: 150rpx; margin-top: 16rpx; }
+.sign-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.sign-panel {
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 8rpx 8rpx 0 0;
+  padding: 0 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+.sign-panel-head {
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sign-panel-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #000000;
+}
+
+.sign-panel-act {
+  font-size: 28rpx;
+  color: #666666;
+  padding: 10rpx 4rpx;
+}
+
+.sign-panel-clear {
+  color: #2e76e6;
+}
+
+.sign-panel-body {
+  position: relative;
+  height: 400rpx;
+  background: #fafafa;
+  border: 1rpx solid #dcdcdc;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.sign-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.sign-tip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: #bdbdbd;
+  pointer-events: none;
+}
+
+.sign-panel-foot {
+  display: flex;
+  margin-top: 24rpx;
+}
+
+.sign-btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 8rpx;
+  font-size: 30rpx;
+}
+
+.sign-btn + .sign-btn {
+  margin-left: 24rpx;
+}
+
+.sign-btn-ghost {
+  background: #f2f2f2;
+  color: #333333;
+}
+
+.sign-btn-primary {
+  background: #2e76e6;
+  color: #ffffff;
+}

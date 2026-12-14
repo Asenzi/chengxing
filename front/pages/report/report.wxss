@@ -1,0 +1,356 @@
+/**pages/report/report.wxss 企业信息填报
+ * 视觉规范（对齐项目既有约定）：
+ *   页面留白 24rpx / 卡片圆角 24rpx / 卡片投影 0 2rpx 12rpx rgba(17,24,39,.04)
+ *   分组标题 26rpx #8b9199；字段标签 27rpx #333，必填星号 #e23b30
+ *   输入框 88rpx 高、圆角 16rpx、底色 #f5f6f8，聚焦态白底 + 2rpx #07c160 描边
+ *   分段选择器（单选）80rpx 高，选中态浅绿底 #e9f9f0 + 绿描边 + 绿字加粗
+ *   申报提醒用琥珀色警示卡（#fff8e8 / #ffe4b0 / #b26a00）
+ *   同意勾选框 40rpx；底部按钮 88rpx 高、圆角 44rpx、灰 #c9c9c9 → 绿 #07c160
+ */
+
+/* ---------- 基础 ---------- */
+page {
+  background: #f5f5f5;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Helvetica, sans-serif;
+  color: #1f1f1f;
+  font-size: 28rpx;
+  line-height: 1.4;
+}
+
+.scroll-area {
+  height: 100vh;
+  box-sizing: border-box;
+  padding-bottom: calc(240rpx + env(safe-area-inset-bottom));
+}
+
+.body {
+  padding: 20rpx 24rpx 24rpx;
+}
+
+.account-tip {
+  margin: 0 0 24rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  background: #e9f9f0;
+  color: #16834a;
+  font-size: 24rpx;
+  word-break: break-all;
+}
+
+.account-tip-pending { background: #fff8e8; color: #9a6900; }
+.success-card { text-align: center; }
+.success-action { margin-top: 24rpx; }
+.success-action:not(.btn-on) { background: #f2f5fa; color: #60748f; }
+
+/* ---------- 分组 ---------- */
+.section {
+  margin-bottom: 28rpx;
+}
+
+.section-title {
+  padding: 0 8rpx;
+  margin-bottom: 14rpx;
+  font-size: 26rpx;
+  line-height: 1.2;
+  letter-spacing: 1rpx;
+  color: #8b9199;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 32rpx 28rpx;
+  box-shadow: 0 2rpx 12rpx rgba(17, 24, 39, 0.04);
+}
+
+/* ---------- 单选（分段选择器） ---------- */
+.seg-group {
+  display: flex;
+}
+
+.seg-item {
+  flex: 1;
+  min-width: 0;
+  height: 80rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12rpx;
+  background: #f5f6f8;
+  border: 2rpx solid transparent;
+  border-radius: 16rpx;
+}
+
+.seg-item + .seg-item {
+  margin-left: 16rpx;
+}
+
+.seg-item.is-on {
+  background: #e9f9f0;
+  border-color: #07c160;
+}
+
+/* 占位保持，未选中时透明 —— 避免选中/未选中之间文字左右跳动 */
+.seg-mark {
+  position: relative;
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 10rpx;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #07c160;
+}
+
+.seg-mark.is-hidden {
+  opacity: 0;
+}
+
+.seg-mark::after {
+  content: '';
+  position: absolute;
+  left: 8rpx;
+  top: 6rpx;
+  width: 11rpx;
+  height: 6rpx;
+  border-left: 3rpx solid #ffffff;
+  border-bottom: 3rpx solid #ffffff;
+  transform: rotate(-45deg);
+}
+
+.seg-text {
+  font-size: 27rpx;
+  line-height: 1.2;
+  color: #4a5058;
+}
+
+.seg-item.is-on .seg-text {
+  color: #07a653;
+  font-weight: 600;
+}
+
+.seg-item-hover {
+  opacity: 0.9;
+}
+
+/* ---------- 文本字段 ---------- */
+.field {
+  margin-top: 32rpx;
+}
+
+.card > .field:first-child {
+  margin-top: 0;
+}
+
+.field-label {
+  margin-bottom: 14rpx;
+  font-size: 27rpx;
+  line-height: 1.3;
+  color: #333333;
+}
+
+.req {
+  margin-right: 4rpx;
+  color: #e23b30;
+}
+
+.field-input {
+  width: 100%;
+  height: 88rpx;
+  box-sizing: border-box;
+  padding: 0 24rpx;
+  background: #f5f6f8;
+  border: 2rpx solid transparent;
+  border-radius: 16rpx;
+  font-size: 29rpx;
+  line-height: 88rpx;
+  color: #1f1f1f;
+}
+
+.field-input.is-focus {
+  background: #ffffff;
+  border-color: #07c160;
+}
+
+.field-ph {
+  color: #b2b8c0;
+  font-size: 29rpx;
+}
+
+/* 校验不通过：浅红底 + 红描边（点过提交后才出现） */
+.is-error .field-input {
+  background: #fff6f5;
+  border-color: #e23b30;
+}
+
+.field-err {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.3;
+  color: #e23b30;
+}
+
+/* ---------- 申报提醒 ---------- */
+.tips {
+  margin-top: 28rpx;
+  padding: 28rpx;
+  background: #fff8e8;
+  border: 1rpx solid #ffe4b0;
+  border-radius: 24rpx;
+}
+
+.tips-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.tips-icon {
+  margin-right: 10rpx;
+  font-size: 30rpx;
+  line-height: 1.2;
+}
+
+.tips-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #b26a00;
+}
+
+.tips-item {
+  display: flex;
+  align-items: flex-start;
+}
+
+.tips-item + .tips-item {
+  margin-top: 12rpx;
+}
+
+.tips-dot {
+  flex-shrink: 0;
+  margin-right: 8rpx;
+  font-size: 26rpx;
+  line-height: 42rpx;
+  color: #d29a3a;
+}
+
+.tips-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.tips-text {
+  font-size: 26rpx;
+  line-height: 42rpx;
+  color: #6b5a3e;
+  word-break: break-all;
+}
+
+/* 季度/年度等子项各占一行（两列在窄屏会把「4 季度：次年 1 月 15 日前」挤断行） */
+.tip-subs {
+  margin-top: 8rpx;
+}
+
+.tip-sub {
+  font-size: 25rpx;
+  line-height: 40rpx;
+  color: #6b5a3e;
+}
+
+/* ---------- 同意条款 ---------- */
+.agree {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 28rpx;
+  padding: 28rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(17, 24, 39, 0.04);
+}
+
+.checkbox {
+  position: relative;
+  width: 40rpx;
+  height: 40rpx;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  margin-right: 16rpx;
+  background: #ffffff;
+  border: 2rpx solid #d0d0d0;
+  border-radius: 8rpx;
+}
+
+.checkbox.is-checked {
+  background: #07c160;
+  border-color: #07c160;
+}
+
+.checkbox.is-checked::after {
+  content: '';
+  position: absolute;
+  left: 11rpx;
+  top: 6rpx;
+  width: 14rpx;
+  height: 8rpx;
+  border-left: 4rpx solid #ffffff;
+  border-bottom: 4rpx solid #ffffff;
+  transform: rotate(-45deg);
+}
+
+.agree-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 27rpx;
+  line-height: 40rpx;
+  color: #333333;
+}
+
+.agree-link {
+  color: #07a653;
+  font-weight: 600;
+}
+
+/* ---------- 底部操作栏 ---------- */
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  background: #ffffff;
+  padding: 20rpx 32rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -2rpx 12rpx rgba(17, 24, 39, 0.04);
+}
+
+/* 缺项提示：把「为什么按钮点不动」直接写在按钮上方 */
+.footer-tip {
+  margin-bottom: 14rpx;
+  font-size: 24rpx;
+  line-height: 1.2;
+  text-align: center;
+  color: #8b9199;
+}
+
+.btn {
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.btn-off {
+  background: #c9c9c9;
+}
+
+.btn-on {
+  background: #07c160;
+}
+
+.btn-hover {
+  opacity: 0.9;
+}

@@ -1,0 +1,44 @@
+<view class="page">
+  <nav-bar title="{{companyName}}" logo="/images/logo.png" divider="{{false}}" bg-color="#f7faff"></nav-bar>
+  <scroll-view class="scroll-area" scroll-y enhanced show-scrollbar="{{false}}" style="padding-top:{{navTotal}}px;">
+    <view class="body">
+      <view class="hero">
+        <image class="hero-art" src="/images/home/hero-art.png" mode="scaleToFill"></image>
+        <image class="hero-wave" src="/images/home/hero-wave.png" mode="scaleToFill"></image>
+        <image class="hero-wave-right" src="/images/home/hero-wave-right.png" mode="scaleToFill"></image>
+        <view class="hero-copy">
+          <view class="hero-title">完成企业信息，</view>
+          <view class="hero-title hero-title-blue">开启合规经营</view>
+          <view class="hero-subtitle"><view>依法登记 · 诚信经营 ·</view><view>共建美好营商环境</view></view>
+        </view>
+      </view>
+
+      <view class="card business-card">
+        <view class="business-head">
+          <view class="section-heading"><view class="head-bar"></view><text>以下是业务范围：</text></view>
+          <button class="contact-button" open-type="contact">如有疑问可联系客服<image class="contact-chevron" src="/images/home/chevron.png" mode="aspectFit"></image></button>
+        </view>
+        <view class="business-list">
+          <view wx:for="{{businessList}}" wx:key="key" class="business-row" hover-class="row-hover" data-index="{{index}}" bindtap="onEntryTap">
+            <image class="business-icon" src="{{item.icon}}" mode="aspectFit"></image>
+            <view class="business-copy"><view class="row-title">{{item.title}}</view><view class="row-description">{{item.description}}</view></view>
+            <text class="tag {{item.tagClass}}">{{item.action}}</text>
+            <image class="row-chevron" src="/images/home/chevron.png" mode="aspectFit"></image>
+          </view>
+        </view>
+      </view>
+
+      <view class="card notice-card">
+        <view class="card-heading"><image class="notice-icon" src="/images/home/notice.png" mode="aspectFit"></image><text>通知</text></view>
+        <view class="para">{{noticeText}}</view>
+      </view>
+
+      <view class="card warning-card">
+        <view class="card-heading"><image class="warning-icon" src="/images/home/warning.png" mode="aspectFit"></image><text>警示</text></view>
+        <view class="para warning-copy">{{warningText}}</view>
+      </view>
+
+      <view class="footer"><text class="footer-link" bindtap="onPrivacyTap">《隐私政策》</text><view class="footer-sep"></view><text class="footer-link" bindtap="onAgreementTap">《用户服务协议》</text></view>
+    </view>
+  </scroll-view>
+</view>

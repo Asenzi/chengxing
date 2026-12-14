@@ -1,0 +1,17 @@
+**/node_modules
+**/data
+**/.env
+**/.env.*
+**/dist/**/*.map
+.workbuddy
+front/*
+!front/config.js
+!front/shared
+!front/h5
+!front/images
+!front/pages
+front/pages/**/*.js
+front/pages/**/*.json
+front/pages/**/*.wxml
+admin/ruoyi-ui/src
+admin/ruoyi-ui/public

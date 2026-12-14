@@ -1,0 +1,23 @@
+<!--components/nav-bar/nav-bar.wxml-->
+<view class="nav-bar" style="padding-top:{{statusBarHeight}}px; background:{{bgColor}};">
+  <view class="nav-content" style="height:{{navBarHeight}}px; padding-right:{{capsuleWidth}}px;">
+
+    <!-- 返回按钮 -->
+    <view wx:if="{{showBack}}" class="nav-back" hover-class="nav-back-hover" bindtap="onBackTap">
+      <view class="icon-back"></view>
+    </view>
+
+    <!-- 企业图标 -->
+    <block wx:if="{{logo}}">
+      <image class="logo-img" src="{{logo}}" mode="aspectFit"></image>
+    </block>
+    <view wx:elif="{{!showBack}}" class="logo-badge">
+      <text class="logo-text">{{logoText}}</text>
+    </view>
+
+    <!-- 标题 -->
+    <text class="nav-title {{centerTitle ? 'nav-title-center' : ''}}">{{title}}</text>
+  </view>
+
+  <view wx:if="{{divider}}" class="nav-line"></view>
+</view>

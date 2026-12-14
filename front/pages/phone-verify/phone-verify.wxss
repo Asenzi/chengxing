@@ -1,0 +1,20 @@
+page { background: #f3f4f5; }
+.page { min-height: 100vh; color: #50545a; }
+.body { padding: 0 30rpx 60rpx; box-sizing: border-box; }
+.verify-card { padding: 30rpx; background: #fff; border-radius: 30rpx; box-shadow: 0 3rpx 12rpx rgba(0,0,0,.025); }
+.field-label { margin-bottom: 14rpx; font-size: 28rpx; }
+.required { color: #dc4a50; }
+.phone-input, .code-input { height: 76rpx; padding: 0 22rpx; border: 2rpx solid #d7d7d7; border-radius: 20rpx; box-sizing: border-box; font-size: 28rpx; color: #50545a; background: #fff; }
+.phone-input { width: 100%; }
+.input-placeholder { color: #a4a6a8; }
+.code-row { display: flex; align-items: center; gap: 14rpx; margin-top: 22rpx; }
+.code-input { flex: 1; min-width: 0; padding: 0 18rpx; }
+button { margin: 0; padding: 0; font-weight: 400; }
+button::after { border: 0; }
+.send-button { display: flex; align-items: center; justify-content: center; flex-shrink: 0; height: 76rpx; border-radius: 20rpx; font-size: 26rpx; line-height: 1.2; }
+.send-button { width: 174rpx; border: 2rpx solid #72a8ee; color: #215fae; background: #f5faff; }
+.send-button[disabled] { color: #999; border-color: #ccc; background: #f7f7f7; }
+.notice { margin: 32rpx 0 12rpx; text-align: center; font-size: 27rpx; line-height: 1.7; }
+.edit-hint { text-align: center; font-size: 23rpx; line-height: 1.7; color: #898d93; }
+.next-button { margin-top: 34rpx; height: 92rpx; line-height: 92rpx; border-radius: 28rpx; background: #2e76e6; color: #fff; font-size: 32rpx; }
+.next-button[disabled] { background: #b7d5fa; color: #fff; }

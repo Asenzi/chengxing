@@ -1,0 +1,33 @@
+<!--pages/doc/doc.wxml 协议/政策正文页（隐私政策 · 用户服务协议）-->
+<view class="page">
+
+  <nav-bar
+    title="{{title}}"
+    show-back="{{true}}"
+    center-title="{{true}}"
+  ></nav-bar>
+
+  <scroll-view
+    class="scroll-area"
+    scroll-y
+    enhanced
+    show-scrollbar="{{false}}"
+    style="padding-top:{{navTotal}}px;"
+  >
+    <view class="body">
+      <view class="card">
+
+        <!-- 文档标题（与导航栏标题一致，沿用截图的内容层级） -->
+        <view class="doc-title">{{title}}</view>
+
+        <!-- 正文：h = 章节标题，p = 段落 -->
+        <block wx:for="{{blocks}}" wx:key="index">
+          <view wx:if="{{item.t === 'h'}}" class="sec-title {{index === 0 ? 'is-first' : ''}}">{{item.text}}</view>
+          <view wx:else class="para">{{item.text}}</view>
+        </block>
+
+      </view>
+    </view>
+  </scroll-view>
+
+</view>
